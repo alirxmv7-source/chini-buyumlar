@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chini Sex — Promzona & Do'stlik | Ishlab Chiqarish va Maosh Tizimi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Asosiy shrift va mobil bosish effektlari */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .header-grad {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        }
+        .nav-active-desktop {
+            background-color: #0284c7;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+        }
+        .nav-active-mobile {
+            color: #0284c7;
+            background-color: #f0f9ff;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-8">
+
+    <!-- Yagona Toast bildirishnoma konteyneri (bir vaqtda faqat 1 ta xabar chiqadi) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 md:px-0"></div>
+
+    <!-- Tasdiqlash oynasi (custom confirm modal) -->
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+            <h3 id="confirm-title" class="text-lg font-extrabold text-slate-900 mb-2">Tasdiqlash</h3>
+            <p id="confirm-message" class="text-slate-600 text-sm mb-6 leading-relaxed"></p>
+            <div class="flex justify-end gap-3">
+                <button type="button" id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200">Bekor qilish</button>
+                <button type="button" id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow">Tasdiqlayman</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Yuqori Header va Desktop Navigatsiya -->
+    <header class="header-grad text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight flex items-center gap-2">
+                        CHINI SEX <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/30 text-sky-200 border border-sky-400/20">ERP v2.1</span>
+                    </h1>
+                    <p class="text-xs text-slate-300">Promzona & Do'stlik • Ishlab Chiqarish va Maosh</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <div class="flex items-center bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1.5">
+                    <span class="text-xs text-sky-300 font-bold mr-1.5">Oy:</span>
+                    <input type="month" id="global-month-filter" class="bg-transparent text-white text-sm font-bold focus:outline-none cursor-pointer">
+                </div>
+                <button type="button" id="header-download-btn" class="hidden sm:flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-xl shadow">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    <span>GitHub Fayl</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Katta ekranlar uchun yuqori menyu -->
+        <nav class="hidden md:block bg-slate-900/60 border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 py-2 flex gap-2">
+                <button type="button" data-tab="kunlik" class="tab-trigger nav-active-desktop px-4 py-2 rounded-xl text-sm font-bold transition">1. Kunlik Yozuv</button>
+                <button type="button" data-tab="filiallar" class="tab-trigger text-slate-300 hover:bg-slate-800 px-4 py-2 rounded-xl text-sm font-bold transition">2. Filiallar (Salohiddin aka)</button>
+                <button type="button" data-tab="oylik" class="tab-trigger text-slate-300 hover:bg-slate-800 px-4 py-2 rounded-xl text-sm font-bold transition">3. Oylik Maoshlar</button>
+                <button type="button" data-tab="jadval" class="tab-trigger text-slate-300 hover:bg-slate-800 px-4 py-2 rounded-xl text-sm font-bold transition">4. Umumiy Jadval</button>
+                <button type="button" data-tab="sozlamalar" class="tab-trigger text-slate-300 hover:bg-slate-800 px-4 py-2 rounded-xl text-sm font-bold transition">5. Narxlar & Sozlamalar</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Asosiy Kontent -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-5">
+
+        <!-- Yuqori KPI ko'rsatkich kartochkalari -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+                <div class="text-xs font-semibold text-slate-500">Oylik Jami Maosh Fondi</div>
+                <div id="kpi-total-payroll" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">0 so'm</div>
+                <div class="text-[11px] text-emerald-600 font-semibold mt-0.5">Barcha xodimlar + upakovchik</div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+                <div class="text-xs font-semibold text-slate-500">Loylangan Idishlar</div>
+                <div id="kpi-molded-pcs" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">0 dona</div>
+                <div id="kpi-molded-lists" class="text-[11px] text-slate-400 mt-0.5">0 list</div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+                <div class="text-xs font-semibold text-slate-500">Pishirilgan Pechkalar</div>
+                <div id="kpi-kilns" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">0 pechka</div>
+                <div id="kpi-kilns-cost" class="text-[11px] text-slate-400 mt-0.5">0 so'm</div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+                <div class="text-xs font-semibold text-slate-500">Filiallardagi Jami Qoldiq</div>
+                <div id="kpi-branch-balance" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">0 list</div>
+                <div class="text-[11px] text-amber-600 font-semibold mt-0.5">Chizish jarayonida</div>
+            </div>
+        </div>
+
+        <!-- ==================== 1. KUNLIK YOZUV ==================== -->
+        <section id="view-kunlik" class="tab-view space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Yozuv kiritish formasi -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-slate-900">Kunlik Ish Yozuvi Kiritish</h2>
+                            <p class="text-xs text-slate-500">Bo'limni tanlang — list avtomatik dona va pulga aylanadi</p>
+                        </div>
+                        <span class="px-2.5 py-1 bg-sky-50 text-sky-700 text-xs font-extrabold rounded-lg">Avto-Hisob</span>
+                    </div>
+
+                    <form id="entry-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Sana</label>
+                                <input type="date" id="entry-date" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:border-sky-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Manba / Sex</label>
+                                <select id="entry-location" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold bg-white focus:border-sky-500 outline-none">
+                                    <option value="Promzona">Promzona</option>
+                                    <option value="Do'stlik">Do'stlik</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Bo'lim / Ish Jarayoni</label>
+                            <select id="entry-stage" class="w-full rounded-xl border-2 border-sky-300 bg-sky-50/40 px-3.5 py-3 text-sm font-extrabold text-slate-900 focus:border-sky-600 outline-none">
+                                <option value="filial_almashuv">1. Filial / Chiziqchi Almashuvi (Salohiddin aka — Bordi & Keldi)</option>
+                                <option value="loylash">2. Loylash (10 ta loylovchi — List → Dona)</option>
+                                <option value="orqa_loylash">3. Orqa Loylash (Gulsanam opa, Omina opa)</option>
+                                <option value="linya">4. Linya Olish (Muattar opa, Gulsanam opa)</option>
+                                <option value="pishirish">5. Aparatchi / Pishirish (1- va 2-smena — Pechka)</option>
+                                <option value="qayroq">6. Qayroqlash (Hamma idish 20 so'm/dona)</option>
+                                <option value="yuvish">7. Yuvish (4 kishi — Kichik 20 / Katta 40 so'm)</option>
+                                <option value="avans">8. Ishchi / Chiziqchiga Avans Berish</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label id="worker-label" class="block text-xs font-bold text-slate-700 uppercase mb-1">Chiziqchi / Filial Ismi</label>
+                                <select id="entry-worker" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold bg-white focus:border-sky-500 outline-none"></select>
+                            </div>
+
+                            <div id="shift-wrapper" class="hidden">
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Smena Vaqti (12 soat)</label>
+                                <select id="entry-shift" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold bg-white focus:border-sky-500 outline-none">
+                                    <option value="1-smena (07:00 - 19:00)">1-smena (07:00 - 19:00)</option>
+                                    <option value="2-smena (19:00 - 07:00)">2-smena (19:00 - 07:00)</option>
+                                </select>
+                            </div>
+
+                            <div id="standard-product-wrapper" class="hidden">
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Idish Turi</label>
+                                <select id="entry-product" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold bg-white focus:border-sky-500 outline-none"></select>
+                            </div>
+                        </div>
+
+                        <!-- Filial / Chiziqchi Bordi va Keldi bo'limi -->
+                        <div id="filial-dual-section" class="space-y-3 bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4">
+                            <div class="flex flex-wrap items-center justify-between gap-1">
+                                <span class="text-xs font-extrabold uppercase text-indigo-900">Salohiddin aka — Bordi va Keldi Almashuvi</span>
+                                <span class="text-[11px] font-semibold text-indigo-600">Har xil idish turini kiritish mumkin</span>
+                            </div>
+
+                            <!-- Tezkor matn tahlilchisi (yozishda toast chiqarmaydi, faqat preview yangilaydi) -->
+                            <div class="bg-white/90 border border-indigo-200 rounded-xl p-3 space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label for="filial-quick-text" class="text-[11px] font-extrabold uppercase text-indigo-800">Tezkor Matn Orqali Yozish</label>
+                                    <button type="button" id="apply-quick-text-btn" class="text-[11px] font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1 rounded-lg">Matndan Tahlil Qil va Jadvalga Qo'sh</button>
+                                </div>
+                                <input type="text" id="filial-quick-text" placeholder="Masalan: sevara opa 30-list selyotka keldi 70-list kotta kosa keldi" class="w-full rounded-lg border border-indigo-200 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:border-indigo-500 outline-none">
+                                <div id="filial-quick-status" class="text-[11px] text-slate-500">Matn yozing — ism, bir nechta "bordi" va "keldi" idishlar aniqlanadi.</div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <!-- BORDI -->
+                                <div class="bg-white p-3.5 rounded-xl border-2 border-amber-200 shadow-sm space-y-2.5">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-extrabold text-amber-700 uppercase">↗ BORDI (Chizishga berildi)</span>
+                                        <span id="bordi-dona-badge" class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md">0 dona</span>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Borgan idish turi</label>
+                                        <select id="bordi-product" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white focus:border-amber-500 outline-none"></select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Nechi list bordi?</label>
+                                        <input type="number" id="bordi-lists" min="0" step="any" placeholder="Masalan: 100" class="w-full rounded-lg border-2 border-amber-300 px-3 py-2 text-base font-extrabold text-slate-900 focus:border-amber-500 outline-none">
+                                    </div>
+                                </div>
+
+                                <!-- KELDI -->
+                                <div class="bg-white p-3.5 rounded-xl border-2 border-emerald-200 shadow-sm space-y-2.5">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-extrabold text-emerald-700 uppercase">↙ KELDI (Chizilib keldi)</span>
+                                        <span id="keldi-dona-badge" class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md">0 dona</span>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Kelgan idish turi</label>
+                                        <select id="keldi-product" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white focus:border-emerald-500 outline-none"></select>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div>
+                                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Nechi list keldi?</label>
+                                            <input type="number" id="keldi-lists" min="0" step="any" placeholder="Masalan: 60" class="w-full rounded-lg border-2 border-emerald-300 px-2.5 py-2 text-base font-extrabold text-slate-900 focus:border-emerald-500 outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] font-bold text-slate-600 mb-1">1 dona narxi (so'm)</label>
+                                            <input type="number" id="keldi-rate" min="0" step="any" class="w-full rounded-lg border border-emerald-300 bg-emerald-50/50 px-2.5 py-2 text-base font-extrabold text-emerald-800 focus:border-emerald-500 outline-none">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Boshqa bo'limlar uchun miqdor va narx -->
+                        <div id="standard-qty-section" class="hidden grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div id="unit-mode-wrapper">
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">O'lchov Birligi</label>
+                                <select id="entry-unit-mode" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold bg-white focus:border-sky-500 outline-none">
+                                    <option value="list">List bo'yicha</option>
+                                    <option value="dona">To'g'ridan-to'g'ri Dona</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label id="qty-label" class="block text-xs font-bold text-slate-700 uppercase mb-1">Miqdori (List)</label>
+                                <input type="number" id="entry-qty" min="0" step="any" placeholder="Masalan: 100" class="w-full rounded-xl border-2 border-slate-300 px-3.5 py-2.5 text-base font-extrabold text-slate-900 focus:border-sky-500 outline-none">
+                            </div>
+                            <div id="rate-wrapper">
+                                <label id="rate-label" class="block text-xs font-bold text-slate-700 uppercase mb-1">1 Dona Narxi (so'm)</label>
+                                <input type="number" id="entry-rate" min="0" step="any" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-extrabold text-slate-800 bg-slate-50 focus:bg-white focus:border-sky-500 outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Izoh (Ixtiyoriy)</label>
+                            <input type="text" id="entry-note" placeholder="Qo'shimcha eslatma..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-sky-500 outline-none">
+                        </div>
+
+                        <!-- Jonli hisob-kitob banneri -->
+                        <div class="bg-slate-900 text-white rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Avtomatik Hisob-Kitob:</div>
+                                <div id="preview-formula" class="text-xs sm:text-sm font-semibold text-sky-300 mt-1">Miqdorni kiriting...</div>
+                            </div>
+                            <div class="sm:text-right border-t sm:border-t-0 border-slate-800 pt-2 sm:pt-0">
+                                <div class="text-[11px] text-slate-400">Chiziqchi / Ishchi Haqi:</div>
+                                <div id="preview-total" class="text-2xl font-extrabold text-emerald-400">0 so'm</div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg shadow-sky-600/25 text-base transition">
+                            + Ro'yxatga Qo'shish va Saqlash
+                        </button>
+                    </form>
+                </div>
+
+                <!-- O'ng ustun: 1 listdagi idish sonlari va oxirgi yozuvlar -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-sm font-extrabold text-slate-900">1 Listda Nechta Idish Bo'ladi?</h3>
+                            <button type="button" data-tab="sozlamalar" class="tab-trigger text-xs font-bold text-sky-600 hover:underline">O'zgartirish</button>
+                        </div>
+                        <div id="cheat-sheet-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 text-center"></div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-sm font-extrabold text-slate-900">Oxirgi Kiritilgan Yozuvlar</h3>
+                            <button type="button" data-tab="jadval" class="tab-trigger text-xs font-bold text-sky-600 hover:underline">Barchasi →</button>
+                        </div>
+                        <div id="recent-entries-list" class="space-y-2.5"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. FILIALLAR (SALOHIDDIN AKA) ==================== -->
+        <section id="view-filiallar" class="tab-view hidden space-y-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-900">30 ta Filial / Chiziqchilar Hisobi (Salohiddin aka)</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Har bir chiziqchiga borgan listlar, chizilib kelgan idishlar va chizish maoshi</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" data-tab="sozlamalar" class="tab-trigger bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2.5 rounded-xl">
+                            Chiziqchi Ismlarini Tahrirlash
+                        </button>
+                        <button type="button" id="quick-branch-entry-btn" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow">
+                            + Bordi / Keldi Kiritish
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-600 text-xs uppercase border-b border-slate-200">
+                                <th class="py-3 px-3.5 font-extrabold">Chiziqchi / Filial</th>
+                                <th class="py-3 px-3.5 font-extrabold text-right">Bordi (List)</th>
+                                <th class="py-3 px-3.5 font-extrabold text-right">Keldi (List / Dona)</th>
+                                <th class="py-3 px-3.5 font-extrabold text-right">Qo'lida Qoldiq</th>
+                                <th class="py-3 px-3.5 font-extrabold">Idishlar Kesimi (Bordi / Keldi)</th>
+                                <th class="py-3 px-3.5 font-extrabold text-right">Chizish Haqi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="branches-table-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. OYLIK MAOSHLAR ==================== -->
+        <section id="view-oylik" class="tab-view hidden space-y-6">
+            <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl p-6 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">1 Oylik Yakuniy Hisob-Kitob</span>
+                    <h2 id="payroll-month-title" class="text-2xl font-extrabold mt-1">Tanlangan Oy Uchun Maosh Jadvali</h2>
+                    <p class="text-xs text-slate-300 mt-1">Loylovchilar, chiziqchilar, orqa loylovchilar, linya oluvchilar, aparatchilar, qayroqchi, yuvuvchilar va upakovchik.</p>
+                </div>
+                <div class="bg-white/10 border border-white/15 rounded-2xl px-5 py-3.5 text-right w-full md:w-auto">
+                    <div class="text-xs text-sky-200">Jami Hisoblangan Oylik Fond:</div>
+                    <div id="payroll-grand-total" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-0.5">0 so'm</div>
+                    <div id="payroll-remaining-total" class="text-xs text-slate-300 mt-1">Avansdan keyin beriladigan: 0 so'm</div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h3 class="text-base font-extrabold text-slate-900">Xodimlar va Chiziqchilar Bo'yicha Oylik Taqsimot</h3>
+                    <span class="text-xs text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg font-semibold">* Upakovchik oylik stavkasi Sozlamalarda o'zgaradi</span>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-600 text-xs uppercase border-b border-slate-200">
+                                <th class="py-3 px-4 font-extrabold">Xodim / Chiziqchi Ismi</th>
+                                <th class="py-3 px-4 font-extrabold">Bo'lim / Lavozimi</th>
+                                <th class="py-3 px-4 font-extrabold text-right">Jami List</th>
+                                <th class="py-3 px-4 font-extrabold text-right">Dona / Pechka</th>
+                                <th class="py-3 px-4 font-extrabold text-right">Hisoblangan Maosh</th>
+                                <th class="py-3 px-4 font-extrabold text-right">Avans</th>
+                                <th class="py-3 px-4 font-extrabold text-right">Qo'lga Tegadigan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payroll-table-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. UMUMIY JADVAL ==================== -->
+        <section id="view-jadval" class="tab-view hidden space-y-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-900">Barcha Bajarilgan Ishlar Ro'yxati</h2>
+                        <p class="text-xs text-slate-500">Har bir qator list, dona va so'mga avtomatik hisoblangan</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="filter-stage" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-white">
+                            <option value="all">Barcha bo'limlar</option>
+                            <option value="filial_berish">Filialga Bordi</option>
+                            <option value="filial_olish">Filialdan Keldi (Chizish)</option>
+                            <option value="loylash">Loylash</option>
+                            <option value="orqa_loylash">Orqa loylash</option>
+                            <option value="linya">Linya olish</option>
+                            <option value="pishirish">Pishirish (Aparat)</option>
+                            <option value="qayroq">Qayroqlash</option>
+                            <option value="yuvish">Yuvish</option>
+                            <option value="avans">Avanslar</option>
+                        </select>
+                        <input type="text" id="filter-search" placeholder="Ism yoki idish qidirish..." class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold w-44 sm:w-56">
+                        <button type="button" id="export-csv-btn" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+                            Excel (CSV) Yuklash
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-600 text-xs uppercase border-b border-slate-200">
+                                <th class="py-3 px-3.5 font-extrabold">Sana</th>
+                                <th class="py-3 px-3.5 font-extrabold">Bo'lim</th>
+                                <th class="py-3 px-3.5 font-extrabold">Ishchi / Chiziqchi</th>
+                                <th class="py-3 px-3.5 font-extrabold">Idish / Smena</th>
+                                <th class="py-3 px-3.5 font-extrabold text-right">List</th>
+                                <th class="py-3 px-3.5 font-extrabold text-right">Dona / Pechka</th>
+                                <th class="py-3 px-3.5 font-extrabold text-right">Narx</th>
+                                <th class="py-3 px-3.5 font-extrabold text-right">Jami Summa</th>
+                                <th class="py-3 px-3.5 font-extrabold text-center">O'chirish</th>
+                            </tr>
+                        </thead>
+                        <tbody id="entries-table-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. NARXLAR & SOZLAMALAR ==================== -->
+        <section id="view-sozlamalar" class="tab-view hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                    <h3 class="text-base font-extrabold text-slate-900 mb-1">Umumiy Bo'lim Tariflari</h3>
+                    <p class="text-xs text-slate-500 mb-4">Orqa loylash, linya, pechka, qayroq, yuvish va upakovchik oyligi</p>
+                    <div id="rates-settings-form" class="space-y-3"></div>
+                    <button type="button" id="save-rates-btn" class="mt-4 w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow">
+                        Tariflarni Saqlash
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                    <h3 class="text-base font-extrabold text-slate-900 mb-1">1 Listdagi Idish Soni</h3>
+                    <p class="text-xs text-slate-500 mb-4">Har bir idish turidan 1 listda nechtadan bo'lishini belgilang</p>
+                    <div id="products-settings-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    <button type="button" id="save-products-btn" class="mt-4 w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow">
+                        List Sonlarini Saqlash
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900">Loylovchilar Narxlari (Har bir idish turi bo'yicha, 1 dona so'm)</h3>
+                        <p class="text-xs text-slate-500">Har bir idish turini loylash narxi alohida belgilanadi</p>
+                    </div>
+                    <span class="px-2.5 py-1 bg-indigo-50 text-indigo-700 text-xs font-extrabold rounded-lg">11 xil idish</span>
+                </div>
+                <div id="loylash-rates-form" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+                <button type="button" id="save-loylash-rates-btn" class="mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-6 rounded-xl text-sm shadow">
+                    Loylovchi Narxlarini Saqlash
+                </button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900">Chiziqchilar / Filiallar Narxlari (Har bir idish turi bo'yicha, 1 dona so'm)</h3>
+                        <p class="text-xs text-slate-500">Filiallardan chizilib kelgan har bir idish turi uchun chiziqchiga to'lanadigan narx</p>
+                    </div>
+                    <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-xs font-extrabold rounded-lg">11 xil idish</span>
+                </div>
+                <div id="chizish-rates-form" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+                <button type="button" id="save-chizish-rates-btn" class="mt-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-6 rounded-xl text-sm shadow">
+                    Chiziqchi Narxlarini Saqlash
+                </button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900">30 ta Filial / Chiziqchi Ismlari Ro'yxati</h3>
+                        <p class="text-xs text-slate-500">Har bir filialga mas'ul chiziqchi ismini yozing</p>
+                    </div>
+                    <button type="button" id="add-branch-row-btn" class="bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-extrabold px-3.5 py-2 rounded-xl">
+                        + Yangi Chiziqchi Qo'shish
+                    </button>
+                </div>
+                <div id="branches-names-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
+                <button type="button" id="save-branch-names-btn" class="mt-4 bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 px-6 rounded-xl text-sm shadow">
+                    Chiziqchilar Ismlarini Saqlash
+                </button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <h3 class="text-base font-extrabold text-slate-900 mb-1">Sex Ichidagi Xodimlar Ro'yxati</h3>
+                <p class="text-xs text-slate-500 mb-4">Ismlarni vergul (,) bilan ajratib yozing</p>
+                <div id="workers-settings-form" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                <button type="button" id="save-workers-btn" class="mt-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-6 rounded-xl text-sm shadow">
+                    Xodimlarni Saqlash
+                </button>
+            </div>
+
+            <!-- GitHub fayl yuklab olish, JSON zaxira va tiklash -->
+            <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-base font-extrabold text-sky-400">GitHub Pages, Zaxira (JSON) & Tozalash</h3>
+                    <p class="text-xs text-slate-300 mt-1">Tayyor <code class="bg-slate-800 px-1.5 py-0.5 rounded">index.html</code> faylini yuklab oling yoki JSON zaxirani saqlang/tiklang.</p>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <button type="button" id="footer-download-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
+                        index.html Yuklab Olish
+                    </button>
+                    <button type="button" id="export-json-btn" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
+                        Zaxira (JSON)
+                    </button>
+                    <label class="bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer">
+                        <span>JSON Tiklash</span>
+                        <input type="file" id="import-json-input" accept="application/json" class="hidden">
+                    </label>
+                    <button type="button" id="reset-data-btn" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
+                        Yozuvlarni Tozalash
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Mobil pastki navigatsiya paneli -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-40 px-1 py-1.5 shadow-[0_-4px_15px_rgba(0,0,0,0.08)]">
+        <div class="grid grid-cols-5 gap-1">
+            <button type="button" data-tab="kunlik" class="tab-trigger nav-active-mobile flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                <span class="text-[11px] font-extrabold mt-0.5">Kunlik</span>
+            </button>
+            <button type="button" data-tab="filiallar" class="tab-trigger text-slate-500 flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                <span class="text-[11px] font-bold mt-0.5">Filiallar</span>
+            </button>
+            <button type="button" data-tab="oylik" class="tab-trigger text-slate-500 flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="text-[11px] font-bold mt-0.5">Oylik</span>
+            </button>
+            <button type="button" data-tab="jadval" class="tab-trigger text-slate-500 flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                <span class="text-[11px] font-bold mt-0.5">Jadval</span>
+            </button>
+            <button type="button" data-tab="sozlamalar" class="tab-trigger text-slate-500 flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span class="text-[11px] font-bold mt-0.5">Sozlamalar</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // =========================================================================
+            // 1. STANDART SOZLAMALAR (11 XIL IDISH, TARIFLAR VA 30 FILIAL / XODIMLAR)
+            // =========================================================================
+            const DEFAULT_CONFIG = {
+                products: [
+                    { id: "piyola", name: "Piyola", perList: 16, size: "small", allowedOrqa: false, allowedLinya: true, loylashRate: 25, chizishRate: 60 },
+                    { id: "kosa", name: "Kosa", perList: 9, size: "small", allowedOrqa: false, allowedLinya: true, loylashRate: 30, chizishRate: 75 },
+                    { id: "katta_kosa", name: "Katta kosa", perList: 9, size: "large", allowedOrqa: false, allowedLinya: true, loylashRate: 35, chizishRate: 90 },
+                    { id: "tovoq", name: "Tovoq", perList: 4, size: "large", allowedOrqa: true, allowedLinya: false, loylashRate: 45, chizishRate: 120 },
+                    { id: "lagan", name: "Lagan", perList: 2, size: "large", allowedOrqa: true, allowedLinya: false, loylashRate: 60, chizishRate: 200 },
+                    { id: "selyotka", name: "Selyotka", perList: 6, size: "large", allowedOrqa: true, allowedLinya: false, loylashRate: 40, chizishRate: 100 },
+                    { id: "avalniy", name: "Avalniy", perList: 4, size: "large", allowedOrqa: true, allowedLinya: false, loylashRate: 45, chizishRate: 120 },
+                    { id: "taqsimcha", name: "Taqsimcha", perList: 4, size: "small", allowedOrqa: true, allowedLinya: false, loylashRate: 35, chizishRate: 90 },
+                    { id: "tarelka_05", name: "0.5 tarelka", perList: 10, size: "small", allowedOrqa: true, allowedLinya: false, loylashRate: 30, chizishRate: 70 },
+                    { id: "tarelka_06", name: "0.6 tarelka", perList: 9, size: "large", allowedOrqa: true, allowedLinya: false, loylashRate: 35, chizishRate: 80 },
+                    { id: "tarelka_07", name: "0.7 tarelka", perList: 8, size: "large", allowedOrqa: true, allowedLinya: false, loylashRate: 40, chizishRate: 90 }
+                ],
+                rates: {
+                    orqa_loylash: 20,
+                    linya: 15,
+                    pishirish: 3500,
+                    qayroq: 20,
+                    yuvish_small: 20,
+                    yuvish_large: 40,
+                    upakovchik_oylik: 3500000
+                },
+                workers: {
+                    loylovchilar: [
+                        "Akmal", "Bobur", "Davron", "Eldor", "Farrux",
+                        "G'ayrat", "Hamid", "Islom", "Jasur", "Komil"
+                    ],
+                    orqa_loylovchilar: ["Gulsanam opa", "Omina opa"],
+                    linya_oluvchilar: ["Muattar opa", "Gulsanam opa"],
+                    aparatchilar: ["Sardor (1-smena)", "Ulug'bek (1-smena)", "Otabek (2-smena)", "Zafar (2-smena)"],
+                    qayroqlovchilar: ["Sherzod (Qayroqchi)"],
+                    yuvuvchilar: ["Dilnoza opa", "Feruza opa", "Gulnora opa", "Hilola opa"],
+                    upakovchik: ["Rustam (Upakovchik)"],
+                    filiallar: [
+                        "Shaxnoza opa", "Malika opa", "Zilola opa", "Nargiza opa", "Madina opa",
+                        "Nigora opa", "Barno opa", "Dildora opa", "Shahlo opa", "Umida opa",
+                        "Sevara opa", "Nodira opa", "Dilfuza opa", "Zuhra opa", "Fotima opa",
+                        "Mahliyo opa", "Saida opa", "Munira opa", "Gulchehra opa", "Mavluda opa",
+                        "Nasiba opa", "Karima opa", "Halima opa", "Ra'no opa", "Mohira opa",
+                        "Sadoqat opa", "Iroda opa", "Zamira opa", "Matluba opa", "Xurshida opa"
+                    ]
+                }
+            };
+
+            const STAGE_META = {
+                loylash: { name: "Loylash", badge: "bg-indigo-100 text-indigo-800", role: "Loylovchi" },
+                filial_berish: { name: "Filialga Bordi", badge: "bg-amber-100 text-amber-800", role: "Chiziqchi / Filial" },
+                filial_olish: { name: "Filialdan Keldi (Chizish)", badge: "bg-emerald-100 text-emerald-800", role: "Chiziqchi / Filial" },
+                orqa_loylash: { name: "Orqa Loylash", badge: "bg-purple-100 text-purple-800", role: "Orqa loylovchi" },
+                linya: { name: "Linya Olish", badge: "bg-pink-100 text-pink-800", role: "Linya oluvchi" },
+                pishirish: { name: "Pishirish (Aparat)", badge: "bg-orange-100 text-orange-800", role: "Aparatchi" },
+                qayroq: { name: "Qayroqlash", badge: "bg-cyan-100 text-cyan-800", role: "Qayroqlovchi" },
+                yuvish: { name: "Yuvish", badge: "bg-blue-100 text-blue-800", role: "Yuvuvchi" },
+                avans: { name: "Avans / To'lov", badge: "bg-rose-100 text-rose-800", role: "Avans" }
+            };
+
+            // =========================================================================
+            // 2. HOLAT VA LOCALSTORAGE BOSHQA FUNKSIYALAR
+            // =========================================================================
+            let config = null;
+            try {
+                config = JSON.parse(localStorage.getItem("chini_sex_config_v2"));
+            } catch (e) {
+                config = null;
+            }
+            if (!config || !Array.isArray(config.products)) {
+                config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+            }
+
+            let entries = null;
+            try {
+                entries = JSON.parse(localStorage.getItem("chini_sex_entries_v2"));
+            } catch (e) {
+                entries = null;
+            }
+
+            let manualRateEdited = false;
+            let pendingConfirmCallback = null;
+            let toastTimer = null;
+
+            function saveState() {
+                localStorage.setItem("chini_sex_config_v2", JSON.stringify(config));
+                localStorage.setItem("chini_sex_entries_v2", JSON.stringify(entries));
+            }
+
+            function initSampleEntries() {
+                if (Array.isArray(entries)) return;
+                const today = new Date().toISOString().slice(0, 10);
+                entries = [
+                    {
+                        id: 1001,
+                        date: today,
+                        location: "Promzona",
+                        stage: "filial_berish",
+                        worker: "Shaxnoza opa",
+                        productId: "tovoq",
+                        product: "Tovoq",
+                        unitMode: "list",
+                        lists: 100,
+                        pieces: 400,
+                        rate: 0,
+                        total: 0,
+                        note: "Salohiddin aka chizishga olib bordi"
+                    },
+                    {
+                        id: 1002,
+                        date: today,
+                        location: "Promzona",
+                        stage: "filial_olish",
+                        worker: "Shaxnoza opa",
+                        productId: "piyola",
+                        product: "Piyola",
+                        unitMode: "list",
+                        lists: 60,
+                        pieces: 960,
+                        rate: 60,
+                        total: 57600,
+                        note: "Tayyor chizilib keldi (Salohiddin aka)"
+                    },
+                    {
+                        id: 1003,
+                        date: today,
+                        location: "Promzona",
+                        stage: "loylash",
+                        worker: "Akmal",
+                        productId: "piyola",
+                        product: "Piyola",
+                        unitMode: "list",
+                        lists: 100,
+                        pieces: 1600,
+                        rate: 25,
+                        total: 40000,
+                        note: "100 list piyola loylandi"
+                    },
+                    {
+                        id: 1004,
+                        date: today,
+                        location: "Promzona",
+                        stage: "orqa_loylash",
+                        worker: "Gulsanam opa",
+                        productId: "tovoq",
+                        product: "Tovoq",
+                        unitMode: "list",
+                        lists: 100,
+                        pieces: 400,
+                        rate: 20,
+                        total: 8000,
+                        note: "Tovoq orqasi loylandi"
+                    },
+                    {
+                        id: 1005,
+                        date: today,
+                        location: "Do'stlik",
+                        stage: "linya",
+                        worker: "Muattar opa",
+                        productId: "piyola",
+                        product: "Piyola",
+                        unitMode: "list",
+                        lists: 100,
+                        pieces: 1600,
+                        rate: 15,
+                        total: 24000,
+                        note: "Ichki linya olindi"
+                    },
+                    {
+                        id: 1006,
+                        date: today,
+                        location: "Promzona",
+                        stage: "pishirish",
+                        worker: "Sardor (1-smena)",
+                        productId: "pechka",
+                        product: "1-smena (07:00 - 19:00)",
+                        unitMode: "pechka",
+                        lists: 0,
+                        pieces: 40,
+                        rate: 3500,
+                        total: 140000,
+                        note: "40 ta pechka tushirildi"
+                    }
+                ];
+                saveState();
+            }
+
+            // =========================================================================
+            // 3. YAGONA TOAST TIZIMI (BIR VAQTDA FAQAT 1 TA XABAR, YOZISHDA CHIQMAYDI)
+            // =========================================================================
+            function showToast(msg, type) {
+                const container = document.getElementById("toast-container");
+                if (!container) return;
+
+                // Avvalgi barcha xabarlarni va taymerni tozalaymiz — dublikat xatolar mutlaqo chiqmaydi
+                container.innerHTML = "";
+                if (toastTimer) {
+                    clearTimeout(toastTimer);
+                    toastTimer = null;
+                }
+
+                const el = document.createElement("div");
+                const bg = type === "error"
+                    ? "bg-rose-600"
+                    : (type === "info" ? "bg-slate-800" : "bg-emerald-600");
+                el.className = bg + " text-white px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-bold pointer-events-auto transition-opacity duration-300";
+                el.textContent = msg;
+                container.appendChild(el);
+
+                toastTimer = setTimeout(() => {
+                    el.style.opacity = "0";
+                    setTimeout(() => {
+                        if (container.contains(el)) {
+                            container.removeChild(el);
+                        }
+                    }, 300);
+                }, 2800);
+            }
+
+            function openConfirm(title, message, onConfirm) {
+                document.getElementById("confirm-title").textContent = title;
+                document.getElementById("confirm-message").textContent = message;
+                pendingConfirmCallback = onConfirm;
+                const modal = document.getElementById("confirm-modal");
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+            }
+
+            function closeConfirm() {
+                const modal = document.getElementById("confirm-modal");
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+                pendingConfirmCallback = null;
+            }
+
+            function formatNum(num) {
+                return Number(num || 0).toLocaleString("ru-RU");
+            }
+
+            function formatMoney(num) {
+                return formatNum(Math.round(num || 0)) + " so'm";
+            }
+
+            function escapeHtml(str) {
+                return String(str || "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+
+            // =========================================================================
+            // 4. MATN TAHLILCHISI (FILIAL / CHIZIQCHI BORDI & KELDI)
+            // =========================================================================
+            function normalizeDishId(rawText) {
+                const s = String(rawText || "").toLowerCase().trim();
+                if (!s) return null;
+                if (s.includes("0.5") || s.includes("05")) return "tarelka_05";
+                if (s.includes("0.6") || s.includes("06")) return "tarelka_06";
+                if (s.includes("0.7") || s.includes("07")) return "tarelka_07";
+                if ((s.includes("katta") || s.includes("kotta")) && s.includes("kosa")) return "katta_kosa";
+                if (s.includes("kosa")) return "kosa";
+                if (s.includes("piyola")) return "piyola";
+                if (s.includes("tovoq")) return "tovoq";
+                if (s.includes("lagan")) return "lagan";
+                if (s.includes("selyotka") || s.includes("selyodka")) return "selyotka";
+                if (s.includes("avalniy") || s.includes("ovalniy") || s.includes("aval")) return "avalniy";
+                if (s.includes("taqsimcha")) return "taqsimcha";
+                return null;
+            }
+
+            function parseFilialQuickText(text) {
+                const raw = String(text || "").trim();
+                if (!raw) return { matchedWorker: null, bordiList: [], keldiList: [] };
+
+                const lower = raw.toLowerCase();
+                let matchedWorker = null;
+                const sortedBranches = [...config.workers.filiallar].sort((a, b) => b.length - a.length);
+                for (const branchName of sortedBranches) {
+                    const bLow = branchName.toLowerCase();
+                    const rootName = bLow.replace(/\s+(opa|aka|singil|xon|qizi)$/i, "").trim();
+                    if (lower.includes(bLow) || (rootName.length >= 3 && new RegExp(`(^|\\s)${rootName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\s|$)`, "i").test(lower))) {
+                        matchedWorker = branchName;
+                        break;
+                    }
+                }
+
+                if (!matchedWorker) {
+                    const nameMatch = raw.match(/^\s*([a-zA-Z'`ʻ’.-]+(?:\s+(?:opa|aka|xon|qizi|singil))?)(?=\s+(?:\d|ga\b|dan\b|uchun\b))/i);
+                    if (nameMatch && nameMatch[1]) {
+                        const candidate = nameMatch[1].trim();
+                        if (!/^\d/.test(candidate) && !["bordi", "keldi", "list", "tovoq", "piyola", "kosa", "katta", "kotta", "selyotka", "lagan", "avalniy", "taqsimcha"].includes(candidate.toLowerCase())) {
+                            matchedWorker = candidate.charAt(0).toUpperCase() + candidate.slice(1);
+                        }
+                    }
+                }
+
+                const bordiList = [];
+                const keldiList = [];
+                const itemRegex = /(\d+(?:[.,]\d+)?)\s*[-\s]*list\s+([a-zA-Z0-9.'’`ʻ\s]+?)\s+(bordi|keldi)(?=(?:\s+\d|\s*$))/gi;
+                let match;
+                while ((match = itemRegex.exec(raw)) !== null) {
+                    const lists = parseFloat(match[1].replace(",", "."));
+                    const dishId = normalizeDishId(match[2]);
+                    const direction = match[3].toLowerCase();
+                    if (!Number.isNaN(lists) && lists > 0 && dishId) {
+                        const itemObj = { lists, dishId };
+                        if (direction === "bordi") bordiList.push(itemObj);
+                        else keldiList.push(itemObj);
+                    }
+                }
+
+                return { matchedWorker, bordiList, keldiList };
+            }
+
+            function ensureBranchWorkerExists(name) {
+                if (!name) return null;
+                const clean = name.trim();
+                if (!clean) return null;
+                const existing = config.workers.filiallar.find(w => w.toLowerCase() === clean.toLowerCase());
+                if (existing) return existing;
+
+                const emptyIdx = config.workers.filiallar.findIndex(w => /^filial\s*\d+$/i.test(w.trim()));
+                if (emptyIdx !== -1) {
+                    config.workers.filiallar[emptyIdx] = clean;
+                } else {
+                    config.workers.filiallar.push(clean);
+                }
+                return clean;
+            }
+
+            function commitFilialItemsToEntries(workerName, bordiList, keldiList, date, location, note) {
+                const workerSelect = document.getElementById("entry-worker");
+                const resolvedWorker = ensureBranchWorkerExists(workerName) || (workerSelect ? workerSelect.value : "");
+                let addedCount = 0;
+
+                bordiList.forEach((b, idx) => {
+                    const bProd = config.products.find(p => p.id === b.dishId) || config.products[0];
+                    const bPieces = Math.round(b.lists * bProd.perList);
+                    entries.unshift({
+                        id: Date.now() + idx * 11 + 1,
+                        date,
+                        location,
+                        stage: "filial_berish",
+                        worker: resolvedWorker,
+                        productId: bProd.id,
+                        product: bProd.name,
+                        unitMode: "list",
+                        lists: b.lists,
+                        pieces: bPieces,
+                        rate: 0,
+                        total: 0,
+                        note: note || "Salohiddin aka chizishga olib bordi"
+                    });
+                    addedCount++;
+                });
+
+                keldiList.forEach((k, idx) => {
+                    const kProd = config.products.find(p => p.id === k.dishId) || config.products[0];
+                    const kPieces = Math.round(k.lists * kProd.perList);
+                    const kRate = parseFloat(kProd.chizishRate) || 0;
+                    const total = Math.round(kPieces * kRate);
+                    entries.unshift({
+                        id: Date.now() + 500 + idx * 11 + 2,
+                        date,
+                        location,
+                        stage: "filial_olish",
+                        worker: resolvedWorker,
+                        productId: kProd.id,
+                        product: kProd.name,
+                        unitMode: "list",
+                        lists: k.lists,
+                        pieces: kPieces,
+                        rate: kRate,
+                        total,
+                        note: note || "Tayyor chizilib keldi (Salohiddin aka)"
+                    });
+                    addedCount++;
+                });
+
+                return { addedCount, resolvedWorker };
+            }
+
+            // Yozish paytida (commitDirectly = false) faqat ko'rib chiqishni yangilaydi, toast chiqarmaydi!
+            // Tugma bosilganda (commitDirectly = true) jadvalga qo'shadi va bitta toast chiqaradi.
+            function applyFilialQuickText(commitDirectly) {
+                const inputEl = document.getElementById("filial-quick-text");
+                const statusEl = document.getElementById("filial-quick-status");
+                if (!inputEl) return;
+
+                const parsed = parseFilialQuickText(inputEl.value);
+                const workerSelect = document.getElementById("entry-worker");
+                let activeWorker = parsed.matchedWorker || (workerSelect ? workerSelect.value : "");
+
+                if (parsed.matchedWorker && !config.workers.filiallar.some(w => w.toLowerCase() === parsed.matchedWorker.toLowerCase())) {
+                    activeWorker = ensureBranchWorkerExists(parsed.matchedWorker);
+                    saveState();
+                    if (workerSelect) {
+                        workerSelect.innerHTML = config.workers.filiallar
+                            .map(w => `<option value="${escapeHtml(w)}">${escapeHtml(w)}</option>`)
+                            .join("");
+                    }
+                    renderBranchNamesEditor();
+                }
+
+                if (activeWorker && workerSelect && Array.from(workerSelect.options).some(o => o.value === activeWorker)) {
+                    workerSelect.value = activeWorker;
+                }
+
+                const firstBordi = parsed.bordiList[0] || null;
+                const firstKeldi = parsed.keldiList[0] || null;
+
+                if (firstBordi) {
+                    document.getElementById("bordi-product").value = firstBordi.dishId;
+                    document.getElementById("bordi-lists").value = firstBordi.lists;
+                }
+                if (firstKeldi) {
+                    manualRateEdited = false;
+                    document.getElementById("keldi-product").value = firstKeldi.dishId;
+                    document.getElementById("keldi-lists").value = firstKeldi.lists;
+                }
+
+                updateCalculationPreview();
+
+                const hasItems = parsed.bordiList.length > 0 || parsed.keldiList.length > 0;
+                if (hasItems) {
+                    const summaryParts = [];
+                    parsed.bordiList.forEach(b => {
+                        const d = config.products.find(p => p.id === b.dishId);
+                        const pcs = Math.round(b.lists * (d ? d.perList : 1));
+                        summaryParts.push(`↗ ${b.lists} list ${d ? d.name : ""} (${pcs} dona) bordi`);
+                    });
+                    parsed.keldiList.forEach(k => {
+                        const d = config.products.find(p => p.id === k.dishId);
+                        const pcs = Math.round(k.lists * (d ? d.perList : 1));
+                        const pay = Math.round(pcs * (d ? d.chizishRate : 0));
+                        summaryParts.push(`↙ ${k.lists} list ${d ? d.name : ""} (${pcs} dona = ${formatMoney(pay)}) keldi`);
+                    });
+
+                    if (commitDirectly) {
+                        const date = document.getElementById("entry-date").value || new Date().toISOString().slice(0, 10);
+                        const location = document.getElementById("entry-location").value || "Promzona";
+                        const note = document.getElementById("entry-note").value.trim();
+                        const res = commitFilialItemsToEntries(activeWorker, parsed.bordiList, parsed.keldiList, date, location, note);
+                        saveState();
+                        inputEl.value = "";
+                        document.getElementById("bordi-lists").value = "";
+                        document.getElementById("keldi-lists").value = "";
+                        document.getElementById("entry-note").value = "";
+                        manualRateEdited = false;
+                        updateCalculationPreview();
+                        renderAll();
+                        if (statusEl) {
+                            statusEl.className = "text-[11px] font-bold text-emerald-700";
+                            statusEl.textContent = `Jadvalga qo'shildi (${res.resolvedWorker}): ` + summaryParts.join(" • ");
+                        }
+                        showToast(`${res.resolvedWorker} uchun ${res.addedCount} ta yozuv jadvalga qo'shildi!`);
+                    } else if (statusEl) {
+                        statusEl.className = "text-[11px] font-bold text-indigo-700";
+                        statusEl.textContent = `${activeWorker || "Chiziqchi"}: ` + summaryParts.join(" • ") + " — 'Matndan Tahlil Qil va Jadvalga Qo'sh'ni bosing.";
+                    }
+                } else if (commitDirectly) {
+                    if (statusEl) {
+                        statusEl.className = "text-[11px] font-semibold text-amber-700";
+                        statusEl.textContent = "Namuna: 'sevara opa 30-list selyotka keldi 70-list kotta kosa keldi'";
+                    }
+                    showToast("List, idish nomi va 'bordi/keldi' so'zini kiriting!", "error");
+                }
+            }
+
+            // =========================================================================
+            // 5. NAVIGATSIYA VA FORMA HISOB-KITOBI
+            // =========================================================================
+            function switchTab(tabId) {
+                document.querySelectorAll(".tab-view").forEach(section => {
+                    section.classList.add("hidden");
+                });
+                const targetView = document.getElementById("view-" + tabId);
+                if (targetView) {
+                    targetView.classList.remove("hidden");
+                }
+
+                document.querySelectorAll(".tab-trigger").forEach(btn => {
+                    const isMatch = btn.getAttribute("data-tab") === tabId;
+                    if (btn.closest("header")) {
+                        btn.classList.toggle("nav-active-desktop", isMatch);
+                        btn.classList.toggle("text-slate-300", !isMatch);
+                    } else if (btn.closest("nav")) {
+                        btn.classList.toggle("nav-active-mobile", isMatch);
+                        btn.classList.toggle("text-slate-500", !isMatch);
+                    }
+                });
+
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            function populateStageForm() {
+                const stage = document.getElementById("entry-stage").value;
+                const workerLabel = document.getElementById("worker-label");
+                const workerSelect = document.getElementById("entry-worker");
+                const shiftWrap = document.getElementById("shift-wrapper");
+                const stdProdWrap = document.getElementById("standard-product-wrapper");
+                const filialDualSec = document.getElementById("filial-dual-section");
+                const stdQtySec = document.getElementById("standard-qty-section");
+                const unitModeWrap = document.getElementById("unit-mode-wrapper");
+                const rateWrap = document.getElementById("rate-wrapper");
+
+                manualRateEdited = false;
+
+                let workerOptions = [];
+                if (stage === "filial_almashuv") {
+                    workerLabel.textContent = "Chiziqchi / Filial Ismi (Salohiddin aka)";
+                    workerOptions = config.workers.filiallar;
+                } else if (stage === "loylash") {
+                    workerLabel.textContent = "Loylovchi (10 kishi)";
+                    workerOptions = config.workers.loylovchilar;
+                } else if (stage === "orqa_loylash") {
+                    workerLabel.textContent = "Orqa Loylovchi";
+                    workerOptions = config.workers.orqa_loylovchilar;
+                } else if (stage === "linya") {
+                    workerLabel.textContent = "Linya Oluvchi";
+                    workerOptions = config.workers.linya_oluvchilar;
+                } else if (stage === "pishirish") {
+                    workerLabel.textContent = "Aparatchi (Pishiruvchi)";
+                    workerOptions = config.workers.aparatchilar;
+                } else if (stage === "qayroq") {
+                    workerLabel.textContent = "Qayroqlovchi";
+                    workerOptions = config.workers.qayroqlovchilar;
+                } else if (stage === "yuvish") {
+                    workerLabel.textContent = "Yuvuvchi (4 kishi)";
+                    workerOptions = config.workers.yuvuvchilar;
+                } else if (stage === "avans") {
+                    workerLabel.textContent = "Xodim / Chiziqchi Ismi";
+                    workerOptions = [
+                        ...config.workers.loylovchilar,
+                        ...config.workers.filiallar,
+                        ...config.workers.orqa_loylovchilar,
+                        ...config.workers.linya_oluvchilar,
+                        ...config.workers.aparatchilar,
+                        ...config.workers.qayroqlovchilar,
+                        ...config.workers.yuvuvchilar,
+                        ...config.workers.upakovchik
+                    ];
+                }
+
+                workerSelect.innerHTML = workerOptions
+                    .map(w => `<option value="${escapeHtml(w)}">${escapeHtml(w)}</option>`)
+                    .join("");
+
+                if (stage === "filial_almashuv") {
+                    filialDualSec.classList.remove("hidden");
+                    stdQtySec.classList.add("hidden");
+                    stdQtySec.classList.remove("grid");
+                    shiftWrap.classList.add("hidden");
+                    stdProdWrap.classList.add("hidden");
+
+                    const bordiSelect = document.getElementById("bordi-product");
+                    const keldiSelect = document.getElementById("keldi-product");
+
+                    bordiSelect.innerHTML = config.products
+                        .map(p => `<option value="${p.id}">${escapeHtml(p.name)} (1 list = ${p.perList} dona)</option>`)
+                        .join("");
+
+                    keldiSelect.innerHTML = config.products
+                        .map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.perList} dona • ${p.chizishRate} so'm)</option>`)
+                        .join("");
+
+                    if (config.products.some(p => p.id === "tovoq")) bordiSelect.value = "tovoq";
+                    if (config.products.some(p => p.id === "piyola")) keldiSelect.value = "piyola";
+                } else {
+                    filialDualSec.classList.add("hidden");
+                    stdQtySec.classList.remove("hidden");
+                    stdQtySec.classList.add("grid");
+
+                    if (stage === "pishirish") {
+                        shiftWrap.classList.remove("hidden");
+                        stdProdWrap.classList.add("hidden");
+                        unitModeWrap.classList.add("hidden");
+                        rateWrap.classList.remove("hidden");
+                    } else if (stage === "avans") {
+                        shiftWrap.classList.add("hidden");
+                        stdProdWrap.classList.add("hidden");
+                        unitModeWrap.classList.add("hidden");
+                        rateWrap.classList.add("hidden");
+                    } else {
+                        shiftWrap.classList.add("hidden");
+                        stdProdWrap.classList.remove("hidden");
+                        unitModeWrap.classList.remove("hidden");
+                        rateWrap.classList.remove("hidden");
+
+                        let filtered = config.products;
+                        if (stage === "orqa_loylash") {
+                            filtered = config.products.filter(p => p.allowedOrqa);
+                        } else if (stage === "linya") {
+                            filtered = config.products.filter(p => p.allowedLinya);
+                        }
+
+                        const prodSelect = document.getElementById("entry-product");
+                        prodSelect.innerHTML = filtered
+                            .map(p => {
+                                const hint = stage === "loylash" ? ` • ${p.loylashRate} so'm` : "";
+                                return `<option value="${p.id}">${escapeHtml(p.name)} (1 list = ${p.perList} dona${hint})</option>`;
+                            })
+                            .join("");
+                    }
+                }
+
+                updateCalculationPreview();
+            }
+
+            function updateCalculationPreview() {
+                const stage = document.getElementById("entry-stage").value;
+                const workerName = document.getElementById("entry-worker").value || "";
+                const formulaEl = document.getElementById("preview-formula");
+                const totalEl = document.getElementById("preview-total");
+
+                if (stage === "filial_almashuv") {
+                    const bordiProd = config.products.find(p => p.id === document.getElementById("bordi-product").value) || config.products[0];
+                    const bordiLists = parseFloat(document.getElementById("bordi-lists").value) || 0;
+                    const bordiPieces = Math.round(bordiLists * bordiProd.perList);
+
+                    const keldiProd = config.products.find(p => p.id === document.getElementById("keldi-product").value) || config.products[0];
+                    const keldiLists = parseFloat(document.getElementById("keldi-lists").value) || 0;
+                    const keldiPieces = Math.round(keldiLists * keldiProd.perList);
+
+                    const keldiRateInput = document.getElementById("keldi-rate");
+                    if (!manualRateEdited) {
+                        keldiRateInput.value = keldiProd.chizishRate;
+                    }
+                    const keldiRate = parseFloat(keldiRateInput.value) || 0;
+                    const keldiTotal = Math.round(keldiPieces * keldiRate);
+
+                    document.getElementById("bordi-dona-badge").textContent = `${formatNum(bordiPieces)} dona`;
+                    document.getElementById("keldi-dona-badge").textContent = `${formatNum(keldiPieces)} dona`;
+
+                    formulaEl.textContent = `${workerName}: Bordi ${bordiLists} list ${bordiProd.name} (${formatNum(bordiPieces)} dona) • Keldi ${keldiLists} list ${keldiProd.name} (${formatNum(keldiPieces)} dona × ${formatNum(keldiRate)} so'm)`;
+                    totalEl.textContent = formatMoney(keldiTotal);
+                    return;
+                }
+
+                const prodId = document.getElementById("entry-product").value;
+                const unitMode = document.getElementById("entry-unit-mode").value;
+                const qty = parseFloat(document.getElementById("entry-qty").value) || 0;
+                const rateInput = document.getElementById("entry-rate");
+                const qtyLabel = document.getElementById("qty-label");
+                const rateLabel = document.getElementById("rate-label");
+
+                const prod = config.products.find(p => p.id === prodId) || config.products[0];
+
+                if (!manualRateEdited) {
+                    if (stage === "loylash") rateInput.value = prod.loylashRate;
+                    else if (stage === "orqa_loylash") rateInput.value = config.rates.orqa_loylash;
+                    else if (stage === "linya") rateInput.value = config.rates.linya;
+                    else if (stage === "pishirish") rateInput.value = config.rates.pishirish;
+                    else if (stage === "qayroq") rateInput.value = config.rates.qayroq;
+                    else if (stage === "yuvish") {
+                        rateInput.value = prod.size === "large" ? config.rates.yuvish_large : config.rates.yuvish_small;
+                    } else {
+                        rateInput.value = 0;
+                    }
+                }
+
+                const rate = parseFloat(rateInput.value) || 0;
+
+                if (stage === "pishirish") {
+                    qtyLabel.textContent = "Pechka Soni (dona)";
+                    rateLabel.textContent = "1 Pechka Narxi (so'm)";
+                    const total = qty * rate;
+                    formulaEl.textContent = `${qty} ta pechka × ${formatNum(rate)} so'm`;
+                    totalEl.textContent = formatMoney(total);
+                } else if (stage === "avans") {
+                    qtyLabel.textContent = "Avans Summasi (so'm)";
+                    formulaEl.textContent = `${workerName} uchun berilgan avans puli`;
+                    totalEl.textContent = formatMoney(qty);
+                } else {
+                    qtyLabel.textContent = unitMode === "list" ? "Miqdori (List)" : "Miqdori (Dona)";
+                    rateLabel.textContent = "1 Dona Narxi (so'm)";
+                    const pieces = unitMode === "list" ? Math.round(qty * prod.perList) : Math.round(qty);
+                    const lists = unitMode === "list" ? qty : +(qty / prod.perList).toFixed(2);
+                    const total = pieces * rate;
+                    formulaEl.textContent = `${lists} list ${prod.name} × ${prod.perList} = ${formatNum(pieces)} dona × ${formatNum(rate)} so'm`;
+                    totalEl.textContent = formatMoney(total);
+                }
+            }
+
+            function handleFormSubmit(e) {
+                e.preventDefault();
+                const date = document.getElementById("entry-date").value;
+                const location = document.getElementById("entry-location").value;
+                const stage = document.getElementById("entry-stage").value;
+                const worker = document.getElementById("entry-worker").value;
+                const note = document.getElementById("entry-note").value.trim();
+
+                if (stage === "filial_almashuv") {
+                    const quickRaw = document.getElementById("filial-quick-text").value.trim();
+                    const parsedQuick = quickRaw ? parseFilialQuickText(quickRaw) : { matchedWorker: null, bordiList: [], keldiList: [] };
+
+                    if (parsedQuick.bordiList.length > 0 || parsedQuick.keldiList.length > 0) {
+                        const chosenWorker = parsedQuick.matchedWorker || worker;
+                        const res = commitFilialItemsToEntries(chosenWorker, parsedQuick.bordiList, parsedQuick.keldiList, date, location, note);
+                        saveState();
+                        renderBranchNamesEditor();
+                        document.getElementById("bordi-lists").value = "";
+                        document.getElementById("keldi-lists").value = "";
+                        document.getElementById("filial-quick-text").value = "";
+                        document.getElementById("entry-note").value = "";
+                        manualRateEdited = false;
+                        updateCalculationPreview();
+                        renderAll();
+                        showToast(`${res.resolvedWorker} uchun ${res.addedCount} ta yozuv saqlandi!`);
+                        return;
+                    }
+
+                    const bordiProdId = document.getElementById("bordi-product").value;
+                    const bordiLists = parseFloat(document.getElementById("bordi-lists").value) || 0;
+                    const keldiProdId = document.getElementById("keldi-product").value;
+                    const keldiLists = parseFloat(document.getElementById("keldi-lists").value) || 0;
+                    const keldiRate = parseFloat(document.getElementById("keldi-rate").value) || 0;
+
+                    if (bordiLists <= 0 && keldiLists <= 0) {
+                        showToast("Bordi yoki Keldi list sonidan kamida bittasini kiriting!", "error");
+                        return;
+                    }
+
+                    let count = 0;
+                    if (bordiLists > 0) {
+                        const bProd = config.products.find(p => p.id === bordiProdId) || config.products[0];
+                        entries.unshift({
+                            id: Date.now() + 1,
+                            date,
+                            location,
+                            stage: "filial_berish",
+                            worker,
+                            productId: bProd.id,
+                            product: bProd.name,
+                            unitMode: "list",
+                            lists: bordiLists,
+                            pieces: Math.round(bordiLists * bProd.perList),
+                            rate: 0,
+                            total: 0,
+                            note: note || "Salohiddin aka chizishga olib bordi"
+                        });
+                        count++;
+                    }
+
+                    if (keldiLists > 0) {
+                        const kProd = config.products.find(p => p.id === keldiProdId) || config.products[0];
+                        const kPieces = Math.round(keldiLists * kProd.perList);
+                        entries.unshift({
+                            id: Date.now() + 2,
+                            date,
+                            location,
+                            stage: "filial_olish",
+                            worker,
+                            productId: kProd.id,
+                            product: kProd.name,
+                            unitMode: "list",
+                            lists: keldiLists,
+                            pieces: kPieces,
+                            rate: keldiRate,
+                            total: Math.round(kPieces * keldiRate),
+                            note: note || "Tayyor chizilib keldi (Salohiddin aka)"
+                        });
+                        count++;
+                    }
+
+                    saveState();
+                    document.getElementById("bordi-lists").value = "";
+                    document.getElementById("keldi-lists").value = "";
+                    document.getElementById("entry-note").value = "";
+                    manualRateEdited = false;
+                    updateCalculationPreview();
+                    renderAll();
+                    showToast(`${worker} bo'yicha ${count} ta yozuv saqlandi!`);
+                    return;
+                }
+
+                const qty = parseFloat(document.getElementById("entry-qty").value) || 0;
+                if (qty <= 0) {
+                    showToast("Iltimos, miqdorni kiriting!", "error");
+                    return;
+                }
+
+                const prodId = document.getElementById("entry-product").value;
+                const unitMode = document.getElementById("entry-unit-mode").value;
+                const rate = parseFloat(document.getElementById("entry-rate").value) || 0;
+                const prod = config.products.find(p => p.id === prodId) || config.products[0];
+
+                const record = {
+                    id: Date.now(),
+                    date,
+                    location,
+                    stage,
+                    worker,
+                    productId: prod ? prod.id : "",
+                    product: prod ? prod.name : "",
+                    unitMode,
+                    lists: 0,
+                    pieces: 0,
+                    rate,
+                    total: 0,
+                    note
+                };
+
+                if (stage === "pishirish") {
+                    record.productId = "pechka";
+                    record.product = document.getElementById("entry-shift").value;
+                    record.unitMode = "pechka";
+                    record.pieces = qty;
+                    record.total = Math.round(qty * rate);
+                } else if (stage === "avans") {
+                    record.productId = "avans";
+                    record.product = "Avans to'lovi";
+                    record.unitMode = "som";
+                    record.rate = 0;
+                    record.total = Math.round(qty);
+                } else {
+                    const pieces = unitMode === "list" ? Math.round(qty * prod.perList) : Math.round(qty);
+                    const lists = unitMode === "list" ? qty : +(qty / prod.perList).toFixed(2);
+                    record.lists = lists;
+                    record.pieces = pieces;
+                    record.total = Math.round(pieces * rate);
+                }
+
+                entries.unshift(record);
+                saveState();
+                document.getElementById("entry-qty").value = "";
+                document.getElementById("entry-note").value = "";
+                manualRateEdited = false;
+                updateCalculationPreview();
+                renderAll();
+                showToast(`${worker} — ${STAGE_META[stage].name} saqlandi!`);
+            }
+
+            // =========================================================================
+            // 6. JADVALLAR VA HISOBOTLARNI CHIZISH
+            // =========================================================================
+            function getSelectedMonthEntries() {
+                const monthVal = document.getElementById("global-month-filter").value;
+                if (!monthVal) return entries;
+                return entries.filter(e => (e.date || "").startsWith(monthVal));
+            }
+
+            function renderAll() {
+                const monthEntries = getSelectedMonthEntries();
+                renderKPIs(monthEntries);
+                renderCheatSheet();
+                renderRecentList();
+                renderBranchesTable();
+                renderPayrollTable(monthEntries);
+                renderHistoryTable(monthEntries);
+            }
+
+            function renderKPIs(monthEntries) {
+                let payrollTotal = config.rates.upakovchik_oylik * config.workers.upakovchik.length;
+                let moldedPcs = 0;
+                let moldedLists = 0;
+                let kilnsCount = 0;
+                let kilnsCost = 0;
+
+                monthEntries.forEach(e => {
+                    if (e.stage !== "avans" && e.stage !== "filial_berish") {
+                        payrollTotal += (e.total || 0);
+                    }
+                    if (e.stage === "loylash") {
+                        moldedPcs += (e.pieces || 0);
+                        moldedLists += (e.lists || 0);
+                    }
+                    if (e.stage === "pishirish") {
+                        kilnsCount += (e.pieces || 0);
+                        kilnsCost += (e.total || 0);
+                    }
+                });
+
+                let branchSentLists = 0;
+                let branchRetLists = 0;
+                entries.forEach(e => {
+                    if (e.stage === "filial_berish") branchSentLists += (e.lists || 0);
+                    if (e.stage === "filial_olish") branchRetLists += (e.lists || 0);
+                });
+
+                document.getElementById("kpi-total-payroll").textContent = formatMoney(payrollTotal);
+                document.getElementById("kpi-molded-pcs").textContent = formatNum(moldedPcs) + " dona";
+                document.getElementById("kpi-molded-lists").textContent = formatNum(moldedLists) + " list";
+                document.getElementById("kpi-kilns").textContent = formatNum(kilnsCount) + " pechka";
+                document.getElementById("kpi-kilns-cost").textContent = formatMoney(kilnsCost);
+                document.getElementById("kpi-branch-balance").textContent = formatNum(+(branchSentLists - branchRetLists).toFixed(1)) + " list";
+            }
+
+            function renderCheatSheet() {
+                const grid = document.getElementById("cheat-sheet-grid");
+                grid.innerHTML = config.products.map(p => `
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">
+                        <div class="text-[11px] font-bold text-slate-700 truncate">${escapeHtml(p.name)}</div>
+                        <div class="text-sm font-extrabold text-sky-700">${p.perList} ta</div>
+                    </div>
+                `).join("");
+            }
+
+            function renderRecentList() {
+                const container = document.getElementById("recent-entries-list");
+                const recent = entries.slice(0, 6);
+                if (recent.length === 0) {
+                    container.innerHTML = `<div class="text-xs text-slate-400 text-center py-6">Hozircha yozuvlar yo'q</div>`;
+                    return;
+                }
+                container.innerHTML = recent.map(e => {
+                    const meta = STAGE_META[e.stage] || { name: e.stage, badge: "bg-slate-100 text-slate-800" };
+                    const qtyText = e.stage === "pishirish"
+                        ? `${e.pieces} pechka`
+                        : (e.stage === "avans" ? "Avans" : `${e.lists} list (${formatNum(e.pieces)} dona)`);
+
+                    return `
+                        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md ${meta.badge}">${escapeHtml(meta.name)}</span>
+                                    <span class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(e.worker)}</span>
+                                </div>
+                                <div class="text-[11px] text-slate-500 mt-0.5 truncate">${escapeHtml(e.product)} • ${qtyText} • ${e.date}</div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <div class="text-xs font-extrabold ${e.stage === "filial_berish" ? "text-amber-600" : "text-emerald-700"}">
+                                    ${e.stage === "filial_berish" ? "Bordi" : formatMoney(e.total)}
+                                </div>
+                                <button type="button" data-delete-id="${e.id}" class="delete-entry-btn text-[11px] font-bold text-rose-500 hover:underline mt-0.5">O'chirish</button>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            function renderBranchesTable() {
+                const map = {};
+                config.workers.filiallar.forEach(name => {
+                    map[name] = { name, sentLists: 0, retLists: 0, retPieces: 0, earned: 0, byDish: {} };
+                });
+
+                entries.forEach(e => {
+                    if (e.stage === "filial_berish" || e.stage === "filial_olish") {
+                        if (!map[e.worker]) {
+                            map[e.worker] = { name: e.worker, sentLists: 0, retLists: 0, retPieces: 0, earned: 0, byDish: {} };
+                        }
+                        const rec = map[e.worker];
+                        const dish = e.product || "Idish";
+                        if (!rec.byDish[dish]) rec.byDish[dish] = { bordi: 0, keldi: 0 };
+
+                        if (e.stage === "filial_berish") {
+                            rec.sentLists += (e.lists || 0);
+                            rec.byDish[dish].bordi += (e.lists || 0);
+                        } else {
+                            rec.retLists += (e.lists || 0);
+                            rec.retPieces += (e.pieces || 0);
+                            rec.earned += (e.total || 0);
+                            rec.byDish[dish].keldi += (e.lists || 0);
+                        }
+                    }
+                });
+
+                const tbody = document.getElementById("branches-table-body");
+                tbody.innerHTML = Object.values(map).map((b, idx) => {
+                    const rem = +(b.sentLists - b.retLists).toFixed(1);
+                    const dishTags = Object.entries(b.byDish).map(([dish, counts]) => {
+                        const parts = [];
+                        if (counts.bordi > 0) parts.push(`↗${counts.bordi}`);
+                        if (counts.keldi > 0) parts.push(`↙${counts.keldi}`);
+                        return `<span class="inline-block bg-slate-100 border border-slate-200 rounded px-1.5 py-0.5 text-[11px] font-semibold mr-1 mb-1">${escapeHtml(dish)}: ${parts.join(" / ")}</span>`;
+                    }).join("") || `<span class="text-xs text-slate-400">Harakat yo'q</span>`;
+
+                    return `
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-3 px-3.5 font-extrabold text-slate-900">
+                                <span class="text-xs text-slate-400 mr-1.5">${idx + 1}.</span>${escapeHtml(b.name)}
+                            </td>
+                            <td class="py-3 px-3.5 text-right font-bold text-amber-700">${formatNum(b.sentLists)} list</td>
+                            <td class="py-3 px-3.5 text-right font-bold text-emerald-700">${formatNum(b.retLists)} list <span class="text-xs text-slate-400">(${formatNum(b.retPieces)} dona)</span></td>
+                            <td class="py-3 px-3.5 text-right font-extrabold ${rem > 0 ? "text-amber-600" : "text-slate-700"}">${formatNum(rem)} list</td>
+                            <td class="py-3 px-3.5">${dishTags}</td>
+                            <td class="py-3 px-3.5 text-right font-extrabold text-indigo-700">${formatMoney(b.earned)}</td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            function renderPayrollTable(monthEntries) {
+                const monthVal = document.getElementById("global-month-filter").value;
+                document.getElementById("payroll-month-title").textContent = monthVal
+                    ? `${monthVal} Oyi Uchun Ish Haqi Jadvali`
+                    : "Barcha Davr Uchun Ish Haqi Jadvali";
+
+                const workerMap = {};
+                const ensureWorker = (name, role, isFixed, fixedPay) => {
+                    if (!workerMap[name]) {
+                        workerMap[name] = {
+                            name,
+                            role,
+                            lists: 0,
+                            pieces: 0,
+                            earned: isFixed ? fixedPay : 0,
+                            avans: 0,
+                            isFixed: !!isFixed
+                        };
+                    }
+                };
+
+                config.workers.loylovchilar.forEach(w => ensureWorker(w, "Loylovchi", false, 0));
+                config.workers.orqa_loylovchilar.forEach(w => ensureWorker(w, "Orqa loylovchi", false, 0));
+                config.workers.linya_oluvchilar.forEach(w => ensureWorker(w, "Linya oluvchi", false, 0));
+                config.workers.aparatchilar.forEach(w => ensureWorker(w, "Aparatchi", false, 0));
+                config.workers.qayroqlovchilar.forEach(w => ensureWorker(w, "Qayroqlovchi", false, 0));
+                config.workers.yuvuvchilar.forEach(w => ensureWorker(w, "Yuvuvchi", false, 0));
+                config.workers.upakovchik.forEach(w => ensureWorker(w, "Upakovchik (Oylik)", true, config.rates.upakovchik_oylik));
+
+                monthEntries.forEach(e => {
+                    if (e.stage === "filial_berish") return;
+                    const role = (STAGE_META[e.stage] && STAGE_META[e.stage].role) || "Xodim";
+                    ensureWorker(e.worker, role, false, 0);
+
+                    if (e.stage === "avans") {
+                        workerMap[e.worker].avans += (e.total || 0);
+                    } else {
+                        workerMap[e.worker].lists += (e.lists || 0);
+                        workerMap[e.worker].pieces += (e.pieces || 0);
+                        if (!workerMap[e.worker].isFixed) {
+                            workerMap[e.worker].earned += (e.total || 0);
+                        }
+                    }
+                });
+
+                const rows = Object.values(workerMap).filter(w => {
+                    const isBranch = config.workers.filiallar.includes(w.name) && w.role === "Chiziqchi / Filial";
+                    if (isBranch) return w.earned > 0 || w.avans > 0;
+                    return true;
+                });
+
+                let grandEarned = 0;
+                let grandAvans = 0;
+
+                const tbody = document.getElementById("payroll-table-body");
+                tbody.innerHTML = rows.map(w => {
+                    grandEarned += w.earned;
+                    grandAvans += w.avans;
+                    const net = w.earned - w.avans;
+                    const unit = w.role.includes("Aparatchi") ? " pechka" : (w.isFixed ? "" : " dona");
+
+                    return `
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-3 px-4 font-extrabold text-slate-900">${escapeHtml(w.name)}</td>
+                            <td class="py-3 px-4 text-xs"><span class="px-2 py-0.5 rounded bg-slate-100 font-bold text-slate-700">${escapeHtml(w.role)}</span></td>
+                            <td class="py-3 px-4 text-right text-slate-600">${w.lists > 0 ? formatNum(w.lists) : "—"}</td>
+                            <td class="py-3 px-4 text-right font-semibold text-slate-800">${w.isFixed ? "Oylik stavka" : formatNum(w.pieces) + unit}</td>
+                            <td class="py-3 px-4 text-right font-bold text-slate-900">${formatMoney(w.earned)}</td>
+                            <td class="py-3 px-4 text-right font-semibold text-rose-600">${w.avans > 0 ? "-" + formatMoney(w.avans) : "0 so'm"}</td>
+                            <td class="py-3 px-4 text-right font-extrabold ${net >= 0 ? "text-emerald-700" : "text-rose-700"}">${formatMoney(net)}</td>
+                        </tr>
+                    `;
+                }).join("");
+
+                document.getElementById("payroll-grand-total").textContent = formatMoney(grandEarned);
+                document.getElementById("payroll-remaining-total").textContent = `Avansdan keyin beriladigan: ${formatMoney(grandEarned - grandAvans)}`;
+            }
+
+            function renderHistoryTable(monthEntries) {
+                const stageFilter = document.getElementById("filter-stage").value;
+                const searchVal = document.getElementById("filter-search").value.toLowerCase().trim();
+
+                const filtered = monthEntries.filter(e => {
+                    if (stageFilter !== "all" && e.stage !== stageFilter) return false;
+                    if (searchVal) {
+                        const hay = `${e.worker} ${e.product} ${e.note || ""}`.toLowerCase();
+                        if (!hay.includes(searchVal)) return false;
+                    }
+                    return true;
+                });
+
+                const tbody = document.getElementById("entries-table-body");
+                if (filtered.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400 text-xs font-semibold">Yozuvlar topilmadi</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = filtered.map(e => {
+                    const meta = STAGE_META[e.stage] || { name: e.stage, badge: "bg-slate-100 text-slate-800" };
+                    return `
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-2.5 px-3.5 text-xs font-semibold text-slate-600 whitespace-nowrap">${escapeHtml(e.date)}</td>
+                            <td class="py-2.5 px-3.5"><span class="text-[11px] font-extrabold px-2 py-0.5 rounded ${meta.badge} whitespace-nowrap">${escapeHtml(meta.name)}</span></td>
+                            <td class="py-2.5 px-3.5 font-extrabold text-slate-900">${escapeHtml(e.worker)}</td>
+                            <td class="py-2.5 px-3.5 text-xs font-semibold text-slate-700">${escapeHtml(e.product)}</td>
+                            <td class="py-2.5 px-3.5 text-right font-semibold text-slate-600">${e.lists > 0 ? formatNum(e.lists) : "—"}</td>
+                            <td class="py-2.5 px-3.5 text-right font-bold text-slate-800">${e.pieces > 0 ? formatNum(e.pieces) : "—"}</td>
+                            <td class="py-2.5 px-3.5 text-right text-xs text-slate-600">${e.rate > 0 ? formatNum(e.rate) : "—"}</td>
+                            <td class="py-2.5 px-3.5 text-right font-extrabold ${e.stage === "filial_berish" ? "text-amber-600" : "text-emerald-700"}">${e.stage === "filial_berish" ? "Bordi" : formatMoney(e.total)}</td>
+                            <td class="py-2.5 px-3.5 text-center">
+                                <button type="button" data-delete-id="${e.id}" class="delete-entry-btn text-xs font-bold text-rose-600 hover:underline">O'chirish</button>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            // =========================================================================
+            // 7. SOZLAMALAR, EKSPORT VA IMPORT
+            // =========================================================================
+            function renderSettings() {
+                const generalRates = [
+                    { key: "orqa_loylash", label: "Orqa loylash (1 dona so'm)" },
+                    { key: "linya", label: "Linya olish (1 dona so'm)" },
+                    { key: "pishirish", label: "Aparatchi / Pechka (1 pechka so'm)" },
+                    { key: "qayroq", label: "Qayroqlash (1 dona so'm)" },
+                    { key: "yuvish_small", label: "Yuvish — Kichik idish (1 dona so'm)" },
+                    { key: "yuvish_large", label: "Yuvish — Katta idish (1 dona so'm)" },
+                    { key: "upakovchik_oylik", label: "Upakovchik (1 oylik maosh so'm)" }
+                ];
+
+                document.getElementById("rates-settings-form").innerHTML = generalRates.map(r => `
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="text-xs font-bold text-slate-700">${r.label}</label>
+                        <input type="number" id="cfg-rate-${r.key}" value="${config.rates[r.key]}" class="w-32 rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-extrabold text-right">
+                    </div>
+                `).join("");
+
+                document.getElementById("products-settings-form").innerHTML = config.products.map(p => `
+                    <div class="flex items-center justify-between gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                        <span class="text-xs font-bold text-slate-800">${escapeHtml(p.name)}</span>
+                        <div class="flex items-center gap-1">
+                            <input type="number" id="cfg-perlist-${p.id}" value="${p.perList}" min="1" class="w-16 rounded-lg border border-slate-300 px-2 py-1 text-sm font-extrabold text-center bg-white">
+                            <span class="text-[11px] text-slate-500">dona</span>
+                        </div>
+                    </div>
+                `).join("");
+
+                document.getElementById("loylash-rates-form").innerHTML = config.products.map(p => `
+                    <div class="flex items-center justify-between gap-2 bg-indigo-50/60 p-3 rounded-xl border border-indigo-100">
+                        <div>
+                            <div class="text-xs font-extrabold text-slate-900">${escapeHtml(p.name)}</div>
+                            <div class="text-[10px] text-slate-500">1 list = ${p.perList} dona</div>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="number" id="cfg-loylash-${p.id}" value="${p.loylashRate}" min="0" class="w-20 rounded-lg border border-indigo-200 px-2 py-1.5 text-sm font-extrabold text-right bg-white text-indigo-900">
+                            <span class="text-[11px] font-bold text-slate-500">so'm</span>
+                        </div>
+                    </div>
+                `).join("");
+
+                document.getElementById("chizish-rates-form").innerHTML = config.products.map(p => `
+                    <div class="flex items-center justify-between gap-2 bg-emerald-50/60 p-3 rounded-xl border border-emerald-100">
+                        <div>
+                            <div class="text-xs font-extrabold text-slate-900">${escapeHtml(p.name)}</div>
+                            <div class="text-[10px] text-slate-500">1 list = ${p.perList} dona</div>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="number" id="cfg-chizish-${p.id}" value="${p.chizishRate}" min="0" class="w-20 rounded-lg border border-emerald-200 px-2 py-1.5 text-sm font-extrabold text-right bg-white text-emerald-900">
+                            <span class="text-[11px] font-bold text-slate-500">so'm</span>
+                        </div>
+                    </div>
+                `).join("");
+
+                renderBranchNamesEditor();
+
+                const workerGroups = [
+                    { key: "loylovchilar", label: "Loylovchilar (10 kishi)" },
+                    { key: "orqa_loylovchilar", label: "Orqa loylovchilar" },
+                    { key: "linya_oluvchilar", label: "Linya oluvchilar" },
+                    { key: "aparatchilar", label: "Aparatchilar (1- va 2-smena)" },
+                    { key: "qayroqlovchilar", label: "Qayroqlovchi" },
+                    { key: "yuvuvchilar", label: "Yuvuvchilar (4 kishi)" },
+                    { key: "upakovchik", label: "Upakovchik (Oylik)" }
+                ];
+
+                document.getElementById("workers-settings-form").innerHTML = workerGroups.map(g => `
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">${g.label}</label>
+                        <textarea id="cfg-workers-${g.key}" rows="2" class="w-full rounded-xl border border-slate-300 p-2.5 text-xs font-semibold">${escapeHtml(config.workers[g.key].join(", "))}</textarea>
+                    </div>
+                `).join("");
+            }
+
+            function renderBranchNamesEditor() {
+                const grid = document.getElementById("branches-names-grid");
+                grid.innerHTML = config.workers.filiallar.map((name, idx) => `
+                    <div class="flex items-center gap-1.5 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                        <span class="text-[11px] font-bold text-slate-400 w-5 text-right">${idx + 1}.</span>
+                        <input type="text" value="${escapeHtml(name)}" class="branch-name-input w-full bg-white rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold text-slate-800">
+                    </div>
+                `).join("");
+            }
+
+            function exportCSV() {
+                const monthEntries = getSelectedMonthEntries();
+                const headers = ["Sana", "Manba", "Bo'lim", "Ishchi/Chiziqchi", "Idish/Smena", "List", "Dona", "Narx", "Jami Summa", "Izoh"];
+                const lines = [headers.join(",")];
+                monthEntries.forEach(e => {
+                    const row = [
+                        e.date,
+                        `"${e.location}"`,
+                        `"${(STAGE_META[e.stage] && STAGE_META[e.stage].name) || e.stage}"`,
+                        `"${e.worker}"`,
+                        `"${e.product}"`,
+                        e.lists || 0,
+                        e.pieces || 0,
+                        e.rate || 0,
+                        e.total || 0,
+                        `"${(e.note || "").replace(/"/g, "'")}"`
+                    ];
+                    lines.push(row.join(","));
+                });
+                const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+                const a = document.createElement("a");
+                a.href = URL.createObjectURL(blob);
+                a.download = `chini-sex-hisobot-${new Date().toISOString().slice(0, 10)}.csv`;
+                a.click();
+                showToast("Excel (CSV) fayl yuklab olindi!");
+            }
+
+            function downloadStandaloneHTML() {
+                const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+                const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+                const a = document.createElement("a");
+                a.href = URL.createObjectURL(blob);
+                a.download = "index.html";
+                a.click();
+                showToast("GitHub uchun index.html yuklab olindi!");
+            }
+
+            // =========================================================================
+            // 8. HODISALARNI BOG'LASH VA ISHGA TUSHIRISH
+            // =========================================================================
+            window.addEventListener("DOMContentLoaded", function () {
+                const now = new Date();
+                document.getElementById("entry-date").value = now.toISOString().slice(0, 10);
+                document.getElementById("global-month-filter").value = now.toISOString().slice(0, 7);
+
+                initSampleEntries();
+                populateStageForm();
+                renderSettings();
+                renderAll();
+
+                document.addEventListener("click", function (e) {
+                    const tabBtn = e.target.closest(".tab-trigger");
+                    if (tabBtn) {
+                        e.preventDefault();
+                        const tabId = tabBtn.getAttribute("data-tab");
+                        if (tabId) switchTab(tabId);
+                        return;
+                    }
+
+                    const delBtn = e.target.closest(".delete-entry-btn");
+                    if (delBtn) {
+                        const id = Number(delBtn.getAttribute("data-delete-id"));
+                        openConfirm("Yozuvni o'chirish", "Haqiqatan ham ushbu yozuvni o'chirmoqchimisiz?", function () {
+                            entries = entries.filter(item => item.id !== id);
+                            saveState();
+                            renderAll();
+                            showToast("Yozuv o'chirildi!", "info");
+                        });
+                    }
+                });
+
+                document.getElementById("confirm-cancel-btn").addEventListener("click", closeConfirm);
+                document.getElementById("confirm-ok-btn").addEventListener("click", function () {
+                    if (typeof pendingConfirmCallback === "function") {
+                        pendingConfirmCallback();
+                    }
+                    closeConfirm();
+                });
+
+                document.getElementById("entry-stage").addEventListener("change", populateStageForm);
+                document.getElementById("entry-worker").addEventListener("change", updateCalculationPreview);
+                document.getElementById("entry-product").addEventListener("change", function () {
+                    manualRateEdited = false;
+                    updateCalculationPreview();
+                });
+                document.getElementById("entry-unit-mode").addEventListener("change", updateCalculationPreview);
+                document.getElementById("entry-qty").addEventListener("input", updateCalculationPreview);
+                document.getElementById("entry-rate").addEventListener("input", function () {
+                    manualRateEdited = true;
+                    updateCalculationPreview();
+                });
+
+                const quickTextInput = document.getElementById("filial-quick-text");
+                if (quickTextInput) {
+                    quickTextInput.addEventListener("input", function () {
+                        applyFilialQuickText(false);
+                    });
+                }
+
+                const applyQuickBtn = document.getElementById("apply-quick-text-btn");
+                if (applyQuickBtn) {
+                    applyQuickBtn.addEventListener("click", function () {
+                        applyFilialQuickText(true);
+                    });
+                }
+
+                document.getElementById("bordi-product").addEventListener("change", updateCalculationPreview);
+                document.getElementById("bordi-lists").addEventListener("input", updateCalculationPreview);
+                document.getElementById("keldi-product").addEventListener("change", function () {
+                    manualRateEdited = false;
+                    updateCalculationPreview();
+                });
+                document.getElementById("keldi-lists").addEventListener("input", updateCalculationPreview);
+                document.getElementById("keldi-rate").addEventListener("input", function () {
+                    manualRateEdited = true;
+                    updateCalculationPreview();
+                });
+
+                document.getElementById("entry-form").addEventListener("submit", handleFormSubmit);
+
+                document.getElementById("global-month-filter").addEventListener("change", renderAll);
+                document.getElementById("filter-stage").addEventListener("change", () => renderHistoryTable(getSelectedMonthEntries()));
+                document.getElementById("filter-search").addEventListener("input", () => renderHistoryTable(getSelectedMonthEntries()));
+
+                document.getElementById("quick-branch-entry-btn").addEventListener("click", function () {
+                    switchTab("kunlik");
+                    document.getElementById("entry-stage").value = "filial_almashuv";
+                    populateStageForm();
+                });
+
+                document.getElementById("save-rates-btn").addEventListener("click", function () {
+                    Object.keys(config.rates).forEach(k => {
+                        const inp = document.getElementById("cfg-rate-" + k);
+                        if (inp) config.rates[k] = parseFloat(inp.value) || 0;
+                    });
+                    saveState();
+                    manualRateEdited = false;
+                    populateStageForm();
+                    renderAll();
+                    showToast("Umumiy tariflar saqlandi!");
+                });
+
+                document.getElementById("save-products-btn").addEventListener("click", function () {
+                    config.products.forEach(p => {
+                        const inp = document.getElementById("cfg-perlist-" + p.id);
+                        if (inp) p.perList = Math.max(1, parseInt(inp.value, 10) || p.perList);
+                    });
+                    saveState();
+                    populateStageForm();
+                    renderSettings();
+                    renderAll();
+                    showToast("1 listdagi idish sonlari saqlandi!");
+                });
+
+                document.getElementById("save-loylash-rates-btn").addEventListener("click", function () {
+                    config.products.forEach(p => {
+                        const inp = document.getElementById("cfg-loylash-" + p.id);
+                        if (inp) p.loylashRate = parseFloat(inp.value) || 0;
+                    });
+                    saveState();
+                    manualRateEdited = false;
+                    populateStageForm();
+                    showToast("Loylovchi narxlari saqlandi!");
+                });
+
+                document.getElementById("save-chizish-rates-btn").addEventListener("click", function () {
+                    config.products.forEach(p => {
+                        const inp = document.getElementById("cfg-chizish-" + p.id);
+                        if (inp) p.chizishRate = parseFloat(inp.value) || 0;
+                    });
+                    saveState();
+                    manualRateEdited = false;
+                    populateStageForm();
+                    showToast("Chiziqchi narxlari saqlandi!");
+                });
+
+                document.getElementById("add-branch-row-btn").addEventListener("click", function () {
+                    const grid = document.getElementById("branches-names-grid");
+                    const idx = grid.querySelectorAll(".branch-name-input").length + 1;
+                    const div = document.createElement("div");
+                    div.className = "flex items-center gap-1.5 bg-sky-50 p-2 rounded-xl border border-sky-200";
+                    div.innerHTML = `<span class="text-[11px] font-bold text-sky-600 w-5 text-right">${idx}.</span><input type="text" placeholder="Chiziqchi ismi..." class="branch-name-input w-full bg-white rounded-lg border border-sky-300 px-2.5 py-1.5 text-xs font-bold text-slate-800">`;
+                    grid.appendChild(div);
+                    div.querySelector("input").focus();
+                });
+
+                document.getElementById("save-branch-names-btn").addEventListener("click", function () {
+                    const names = Array.from(document.querySelectorAll(".branch-name-input"))
+                        .map(i => i.value.trim())
+                        .filter(Boolean);
+                    if (names.length === 0) {
+                        showToast("Kamida bitta chiziqchi ismi bo'lishi kerak!", "error");
+                        return;
+                    }
+                    config.workers.filiallar = names;
+                    saveState();
+                    populateStageForm();
+                    renderAll();
+                    showToast(`${names.length} ta chiziqchi ismi saqlandi!`);
+                });
+
+                document.getElementById("save-workers-btn").addEventListener("click", function () {
+                    Object.keys(config.workers).forEach(k => {
+                        if (k === "filiallar") return;
+                        const ta = document.getElementById("cfg-workers-" + k);
+                        if (ta) {
+                            const arr = ta.value.split(",").map(s => s.trim()).filter(Boolean);
+                            if (arr.length > 0) config.workers[k] = arr;
+                        }
+                    });
+                    saveState();
+                    populateStageForm();
+                    renderAll();
+                    showToast("Xodimlar ro'yxati saqlandi!");
+                });
+
+                document.getElementById("export-csv-btn").addEventListener("click", exportCSV);
+                document.getElementById("header-download-btn").addEventListener("click", downloadStandaloneHTML);
+                document.getElementById("footer-download-btn").addEventListener("click", downloadStandaloneHTML);
+
+                document.getElementById("export-json-btn").addEventListener("click", function () {
+                    const blob = new Blob([JSON.stringify({ config, entries }, null, 2)], { type: "application/json" });
+                    const a = document.createElement("a");
+                    a.href = URL.createObjectURL(blob);
+                    a.download = `chini-sex-zaxira-${new Date().toISOString().slice(0, 10)}.json`;
+                    a.click();
+                    showToast("Zaxira fayl (JSON) saqlandi!");
+                });
+
+                document.getElementById("import-json-input").addEventListener("change", function (e) {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = function (ev) {
+                        try {
+                            const parsed = JSON.parse(ev.target.result);
+                            if (parsed && Array.isArray(parsed.products)) {
+                                config = parsed;
+                            } else if (parsed && parsed.config && Array.isArray(parsed.entries)) {
+                                config = parsed.config;
+                                entries = parsed.entries;
+                            } else {
+                                showToast("Noto'g'ri JSON zaxira fayli!", "error");
+                                return;
+                            }
+                            saveState();
+                            populateStageForm();
+                            renderSettings();
+                            renderAll();
+                            showToast("Zaxira ma'lumotlar muvaffaqiyatli tiklandi!");
+                        } catch (err) {
+                            showToast("JSON faylni o'qishda xatolik!", "error");
+                        }
+                    };
+                    reader.readAsText(file);
+                    e.target.value = "";
+                });
+
+                document.getElementById("reset-data-btn").addEventListener("click", function () {
+                    openConfirm("Barcha yozuvlarni tozalash", "Barcha kiritilgan ish yozuvlari o'chiriladi va toza jadval ochiladi. Tasdiqlaysizmi?", function () {
+                        entries = [];
+                        saveState();
+                        renderAll();
+                        showToast("Barcha yozuvlar tozalandi!", "info");
+                    });
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
